@@ -27,11 +27,11 @@ export default function AgentforceChat() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const welcomedRef = useRef(false);
 
-  // Salesforce config from public environment variables
-  const orgId = process.env.NEXT_PUBLIC_SF_ORG_ID;
-  const deploymentName = process.env.NEXT_PUBLIC_SF_DEPLOYMENT_NAME;
-  const instanceUrl = process.env.NEXT_PUBLIC_SF_INSTANCE_URL;
-  const scrt2Url = process.env.NEXT_PUBLIC_SF_SCRT2_URL;
+  // Salesforce config from public environment variables with fallbacks
+  const orgId = process.env.NEXT_PUBLIC_SF_ORG_ID || '00Dfj00000QwO80';
+  const deploymentName = process.env.NEXT_PUBLIC_SF_DEPLOYMENT_NAME || 'Messagin';
+  const instanceUrl = process.env.NEXT_PUBLIC_SF_INSTANCE_URL || 'https://orgfarm-18997ef5dd-dev-ed.develop.my.site.com/ESWMessagin1782331428796';
+  const scrt2Url = process.env.NEXT_PUBLIC_SF_SCRT2_URL || 'https://orgfarm-18997ef5dd-dev-ed.develop.my.salesforce-scrt.com';
 
   const isSalesforceConfigured = !!(orgId && deploymentName && instanceUrl);
 
@@ -112,7 +112,7 @@ export default function AgentforceChat() {
     const script = document.createElement("script");
     script.id = scriptId;
     script.type = "text/javascript";
-    script.src = `${instanceUrl}/embeddedservice/bootstrap/assets/js/bootstrap.min.js`;
+    script.src = `${instanceUrl}/assets/js/bootstrap.min.js`;
     script.onload = () => {
       if (typeof (window as any).initEmbeddedMessaging === "function") {
         (window as any).initEmbeddedMessaging();

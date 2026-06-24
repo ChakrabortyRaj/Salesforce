@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Providers } from "@/components/providers/Providers";
-import AgentforceChat from "@/components/AgentforceChat";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -31,7 +30,6 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-gray-50`}
       >
         <Providers>{children}</Providers>
-        <AgentforceChat />
       </body>
     </html>
   );
